@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+pydantic[email]
+python-multipart
+python-jose[cryptography]
+bcrypt
+SQLAlchemy
+boto3
+nodejs
+npm
+react-router-dom
+requests

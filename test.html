@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Raw API Test</title>
+</head>
+<body style="font-family: sans-serif; padding: 20px; max-width: 300px;">
+
+    <h3>1. Register</h3>
+    <input id="reg_user" placeholder="Username">
+    <input id="reg_pass" type="password" placeholder="Password">
+    <button onclick="register()">Run Register</button>
+
+    <h3>2. Login</h3>
+    <input id="log_user" placeholder="Username">
+    <input id="log_pass" type="password" placeholder="Password">
+    <button onclick="login()">Run Login</button>
+
+    <h3 style="color: blue;">Server Response:</h3>
+    <pre id="output" style="background: #eee; padding: 10px; min-height: 50px; white-space: pre-wrap;"></pre>
+
+    <script>
+        const out = document.getElementById('output');
+        
+        // 🌟 Fixed: changed "def" to "function"
+        async function showResponse(res) {
+            const data = await res.json();
+            out.innerText = JSON.stringify(data, null, 2);
+        }
+
+        async function register() {
+            out.innerText = "Sending...";
+            const res = await fetch('http://127.0.0.1:8000/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    username: document.getElementById('reg_user').value,
+                    password: document.getElementById('reg_pass').value
+                })
+            });
+            await showResponse(res);
+        }
+
+        async function login() {
+            out.innerText = "Sending...";
+            const body = new URLSearchParams({
+                username: document.getElementById('log_user').value,
+                password: document.getElementById('log_pass').value
+            });
+            const res = await fetch('http://127.0.0.1:8000/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: body
+            });
+            await showResponse(res);
+        }
+    </script>
+</body>
+</html>
