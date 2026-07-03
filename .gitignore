@@ -1,0 +1,20 @@
+# Local environment variables
+.env
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Local files / Downloads / OS specific junk
+.DS_Store
+Downloads/
+*.bin
+
+*.pem
+*.key
+*.json

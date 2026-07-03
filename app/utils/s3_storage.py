@@ -1,9 +1,14 @@
 import boto3
 from botocore.exceptions import ClientError
 from botocore.config import Config
+import os
+from dotenv import load_dotenv
 
-BUCKET_NAME="file-project-storage-bucket"
-REGION="us-east-1"
+try:
+    BUCKET_NAME: str = os.environ["BUCKET_NAME"]
+    REGION: str =os.environ["REGION"]
+except KeyError as e:
+    raise RuntimeError(f"CRITICAL CONFIG ERROR: Missing key in .env: {e}")
 
 def get_s3_client():
     return boto3.client(

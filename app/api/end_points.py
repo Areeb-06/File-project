@@ -1,6 +1,5 @@
 from fastapi import APIRouter, HTTPException, Depends,Body, Header, status, Form
 from typing import Annotated
-from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from fastapi.security import OAuth2PasswordRequestForm
 import re

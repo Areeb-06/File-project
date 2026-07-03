@@ -1,8 +1,0 @@
-1. a user should be able see all his outgoing and incoming files
-2. should be able to upload, download, delete files
-3. transfers table consists of senderid and recipentid after a transfer is initiated 
-4. generating a signed url to upload and making uploading possible
-5. inbox should also generate a file object together with incoming 
-6. authentication and 
-7. make frontend
-8. make frontend hit the patch request and hide the public_id from user and hit the patch with transfer_id properly

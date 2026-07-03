@@ -9,8 +9,17 @@ from app.sqldb.models import User
 from sqlalchemy.orm import Session
 from app.sqldb.crud import get_user_name
 from app.sqldb.db import get_db
+import os
+from dotenv import load_dotenv
 
-SECRET_KEY='theholygrailisonlyunserstood'
+load_dotenv()
+
+try:
+    SECRET_KEY:str = os.environ["SECRET_KEY"]
+except KeyError as e:
+    raise RuntimeError(f"CRITICAL CONFIG ERROR: Missing key in .env: {e}")
+
+
 ALGORITHM='HS256'
 ACCESS_TOKEN_EXPIRE_MINUTES=30
 
