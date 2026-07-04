@@ -1,22 +1,62 @@
-# Local environment variables
+# ==========================================
+# 1. CRITICAL SECURITY - SECRETS & CREDENTIALS
+# ==========================================
+# Catch environment files anywhere in the directory tree
 .env
+.env.*
+*.env
+app/.env
 
-# Virtual environments
+# Cloud & Infrastructure Credentials
+.aws/
+.gcloud/
+credentials.json
+client_secret*.json
+
+# Private keys, certificates, and tokens
+*.pem
+*.key
+*.pub
+*.cert
+*.p12
+
+# ==========================================
+# 2. VIRTUAL ENVIRONMENTS & DEPENDENCIES
+# ==========================================
 venv/
 .venv/
 env/
+bin/
+lib/
+lib64/
+include/
+share/
+pyvenv.cfg
 
-# Python caches
+# ==========================================
+# 3. PYTHON CACHES & COMPILED FILES
+# ==========================================
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
 
-# Local files / Downloads / OS specific junk
+# ==========================================
+# 4. SYSTEM JUNK & LOCAL DATABASES
+# ==========================================
 .DS_Store
+.DS_Store?
+Thmubs.db
+ehthumbs.db
 Downloads/
 *.bin
-
-*.pem
-*.key
-*.json
-
 local_app.db
+*.sqlite3
+
+# ==========================================
+# 5. IDEs AND EDITORS (Prevents caching local states)
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
