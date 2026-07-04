@@ -18,3 +18,5 @@ Downloads/
 *.pem
 *.key
 *.json
+
+local_app.db

@@ -10,9 +10,9 @@ app = FastAPI(title="File Transfer API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # Or your specific ["http://localhost:5173"]
+    allow_origins=["*"], 
     allow_credentials=True,
-    allow_methods=["*"], # 🌟 This explicitly allows OPTIONS, POST, PUT, etc.
+    allow_methods=["*"],
     allow_headers=["*"],
 )
 
