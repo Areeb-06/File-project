@@ -4,6 +4,7 @@ import os
 import api
 import ui_helper
 import requests
+from api import BASE_URL 
 
 class FileTransferCLI:
     def __init__(self):
@@ -171,7 +172,7 @@ class FileTransferCLI:
             print("Requesting secured cloud read access signature from server...")
             
             download_ticket_res = requests.get(
-                f"http://127.0.0.1:8000/download-transfer/{chosen_record["public_id"]}",  
+                f"{BASE_URL}/download-transfer/{chosen_record["public_id"]}",  
                 headers={"Authorization": f"Bearer {self.token}"}
             )
             
