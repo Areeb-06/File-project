@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: local_postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: file_user
+      POSTGRES_PASSWORD: file_secure_password
+      POSTGRES_DB: file_transfer_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_local_data:/var/lib/postgresql/data
+    # ⬇️ ADD THIS HEALTHCHECK SECTION
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U file_user -d file_transfer_db"]
+      interval: 3s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build: .
+    container_name: local_file_backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - SQLALCHEMY_DATABASE_URL=postgresql+psycopg2://file_user:file_secure_password@db:5432/file_transfer_db
+      - PYTHONPATH=/workspaces:/app:/
+    depends_on:
+      db:
+        condition: service_healthy
+
+# Persistent volume so your database data doesn't disappear when you close Docker
+volumes:
+  postgres_local_data:

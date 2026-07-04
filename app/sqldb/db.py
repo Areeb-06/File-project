@@ -5,15 +5,17 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-try:
-    SQLALCHEMY_DATABASE_URL: str = os.environ["SQLALCHEMY_DATABASE_URL"]
-except KeyError:
-    raise RuntimeError(
-        "CRITICAL STARTUP ERROR: 'SQLALCHEMY_DATABASE_URL' is missing from your .env file!"
-    )
-# SQLALCHEMY_DATABASE_URL = "postgresql+psycopg2://user:password@localhost:5432/dbname"
+SQLALCHEMY_DATABASE_URL = os.getenv("SQLALCHEMY_DATABASE_URL")
 
-engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})
+if not SQLALCHEMY_DATABASE_URL:
+    raise RuntimeError(
+        "CRITICAL STARTUP ERROR: 'SQLALCHEMY_DATABASE_URL' is missing from the environment variables!"
+    )
+
+if SQLALCHEMY_DATABASE_URL.startswith("sqlite"):
+    engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args={"check_same_thread": False})
+else:
+    engine = create_engine(SQLALCHEMY_DATABASE_URL)
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 

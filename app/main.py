@@ -17,3 +17,8 @@ app.add_middleware(
 )
 
 app.include_router(api_router)
+
+if __name__ == "__main__":
+    import uvicorn
+    # Make sure host is "0.0.0.0" so it listens outside the container!
+    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=False)
