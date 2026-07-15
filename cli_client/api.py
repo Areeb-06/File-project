@@ -1,7 +1,7 @@
 import requests
 
 SERVER_IP="13.216.17.159"
-BASE_URL = f"http:://13.216.17.159:8000"
+BASE_URL = f"http://13.216.17.159:8000"
 
 def execute_login(username, password):
     res = requests.post(
