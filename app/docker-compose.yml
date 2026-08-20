@@ -13,7 +13,6 @@ services:
       - "5432:5432"
     volumes:
       - postgres_local_data:/var/lib/postgresql/data
-    # ⬇️ ADD THIS HEALTHCHECK SECTION
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U file_user -d file_transfer_db"]
       interval: 3s

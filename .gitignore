@@ -1,6 +1,4 @@
-# ==========================================
-# 1. CRITICAL SECURITY - SECRETS & CREDENTIALS
-# ==========================================
+
 # Catch environment files anywhere in the directory tree
 .env
 .env.*
@@ -20,9 +18,6 @@ client_secret*.json
 *.cert
 *.p12
 
-# ==========================================
-# 2. VIRTUAL ENVIRONMENTS & DEPENDENCIES
-# ==========================================
 venv/
 .venv/
 env/
@@ -33,17 +28,11 @@ include/
 share/
 pyvenv.cfg
 
-# ==========================================
-# 3. PYTHON CACHES & COMPILED FILES
-# ==========================================
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 
-# ==========================================
-# 4. SYSTEM JUNK & LOCAL DATABASES
-# ==========================================
 .DS_Store
 .DS_Store?
 Thmubs.db
@@ -53,10 +42,9 @@ Downloads/
 local_app.db
 *.sqlite3
 
-# ==========================================
-# 5. IDEs AND EDITORS (Prevents caching local states)
-# ==========================================
 .vscode/
 .idea/
 *.swp
 *.swo
+
+test_upload.txt
