@@ -1,1 +1,0 @@
-Hello S3, this is my MVP test file!
